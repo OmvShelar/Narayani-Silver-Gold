@@ -7,6 +7,10 @@
   }
 }
 
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
 @media print {
   .no-print {
     display: none !important;

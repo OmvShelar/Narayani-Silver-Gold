@@ -12,6 +12,7 @@ import billingRoutes from './routes/billingRoutes.js';
 import inventoryRoutes from './routes/inventoryRoutes.js';
 import returnRoutes from './routes/returnRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
+import publicRoutes from './routes/publicRoutes.js';
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'Narayani Silver & Gold ERP API' });
 });
 
+app.use('/api/public', publicRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/scanner', scannerRoutes);

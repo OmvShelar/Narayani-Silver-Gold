@@ -12,6 +12,7 @@ import { StockInPage } from './pages/StockInPage';
 import { StockOutPage } from './pages/StockOutPage';
 import { ReturnsPage } from './pages/ReturnsPage';
 import { ScanLogsPage } from './pages/ScanLogsPage';
+import { StorefrontPage } from './pages/StorefrontPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { token, loading } = useAuth();
@@ -25,6 +26,7 @@ export function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<StorefrontPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/admin" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
           <Route path="/admin/inventory" element={<ProtectedRoute><InventoryPage /></ProtectedRoute>} />
@@ -35,7 +37,7 @@ export function App() {
           <Route path="/admin/stock-out" element={<ProtectedRoute><StockOutPage /></ProtectedRoute>} />
           <Route path="/admin/returns" element={<ProtectedRoute><ReturnsPage /></ProtectedRoute>} />
           <Route path="/admin/scan-logs" element={<ProtectedRoute><ScanLogsPage /></ProtectedRoute>} />
-          <Route path="*" element={<Navigate to="/admin" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
